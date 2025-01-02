@@ -20,8 +20,5 @@ RUN chmod +x ./gradlew
 RUN ./gradlew build
 
 ## need to add a command to run the app here
-ENTRYPOINT ["java","-jar","build/libs/notes-app-1.0.jar"]
-
-## have this here because I was debugging the jar file
-## Add a command to run a shell in interactive mode when the container starts
-#CMD ["/bin/sh"]
+CMD ["bash", "-c", "java -jar build/libs/notes-app-1.0.jar & tail -f /dev/null"]
+# this command is useful for debugging because it lets you kill and restart the java process without killing the container
