@@ -15,7 +15,7 @@ The Docker project provides a [list of IDEs that have docker extensions](https:/
 
 ## Build Tools
 
-Gradle is the build tool used for the spring boot portions of this project.  You can use gradle on the command line to perform build and testing tasks.  You can also use it from within your IDE.  
+Gradle is the build tool used for the spring boot portions of this project.  You can use gradle on the command line to perform build and testing tasks.  You can also use it from within your IDE.    Windows users, you will need to make sure that line endings are set to be LF rather than the windows standard of CRLF.   You can set this in most editors.
 
 Your team must choose a build tool to use with typescript.   ESBuild is one of the recommended ones but you may choose a different one as long as the whole team uses the same tool.
 
