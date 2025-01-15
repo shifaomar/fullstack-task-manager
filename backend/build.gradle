@@ -12,8 +12,6 @@ checkstyle {
     configFile = file("${project.rootDir}/checkstyle.xml")
 }
 
-
-
 group = 'com.example.cis4900.spring'
 version = '1.0'
 archivesBaseName="notes-app"
