@@ -35,8 +35,7 @@ export const getNote = async (id: number): Promise<Note> => {
   }
 };
 
-export const addNote = async (note: Omit<Note, 'id'>): Promise<Note> => {
-  console.log('Adding note to:', `${API_URL}/add`, note);  // Log the full endpoint and note data
+export const addNote = async (note: Omit<Note, 'id'>): Promise<string> => {
   try {
     const response = await fetch(`${API_URL}/add`, {
       method: 'POST',
@@ -48,8 +47,8 @@ export const addNote = async (note: Omit<Note, 'id'>): Promise<Note> => {
     if (!response.ok) {
       throw new Error(`HTTP error! Status: ${response.status}`);
     }
-    const data = await response.json();
-    return data;
+    const message = await response.text();
+    return message; // Return the string response
   } catch (error) {
     console.error('Error adding note:', error);
     throw error;
