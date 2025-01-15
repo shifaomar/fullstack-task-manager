@@ -1,6 +1,7 @@
 import React from 'react';
 import AddNote from './components/AddNote';
 import NoteList from './components/NoteList';
+import NoteCount from './components/NoteCount';
 
 const App: React.FC = () => {
   return (
@@ -8,6 +9,7 @@ const App: React.FC = () => {
       <h1>TODO Notes Application</h1>
       <AddNote />
       <NoteList />
+      <NoteCount />
     </div>
   );
 };
