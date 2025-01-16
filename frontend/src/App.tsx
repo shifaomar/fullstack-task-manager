@@ -14,7 +14,9 @@ const App: React.FC = () => {
         padding: 0,
       }}
     >
-      {/* Header */}
+      {" "}
+      {/* On Display Instructions */}
+      {/* Title */}
       <header
         style={{
           backgroundColor: "#8b4513",
@@ -25,8 +27,7 @@ const App: React.FC = () => {
       >
         <h1>TODO Notes Application</h1>
       </header>
-
-      {/* Instructions Section */}
+      {/* Instructions */}
       <section
         id="about"
         style={{
@@ -50,7 +51,6 @@ const App: React.FC = () => {
           </li>
         </ul>
       </section>
-
       <AddNote />
       <NoteList />
     </div>
