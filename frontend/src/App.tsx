@@ -46,9 +46,7 @@ const App: React.FC = () => {
         </h2>
         <ul>
           <li>To add a task, type it in the textbox and click enter.</li>
-          <li>
-            The number of pending and completed tasks is displayed on the page.
-          </li>
+          <li>The number of tasks is displayed on the page.</li>
         </ul>
       </section>
       <AddNote />
