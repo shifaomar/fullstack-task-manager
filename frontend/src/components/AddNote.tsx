@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
 import { addNote } from '../services/noteService';
-import { Note } from '../types/Note';
 
-const AddNote: React.FC = () => {
+interface AddNoteProps {
+  onNoteAdded: () => void;
+}
+
+const AddNote: React.FC<AddNoteProps> = ({ onNoteAdded }) => {
   const [text, setText] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const newNote: Omit<Note, 'id'> = { text };
-    await addNote(newNote);
+    await addNote({ text });
     setText('');
+    onNoteAdded(); // Trigger the refresh
   };
 
   return (
