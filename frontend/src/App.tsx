@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import AddNote from './components/AddNote';
 import NoteList from './components/NoteList';
+import NoteCount from './components/NoteCount';
 
 const App: React.FC = () => {
   const [refreshKey, setRefreshKey] = useState(0);

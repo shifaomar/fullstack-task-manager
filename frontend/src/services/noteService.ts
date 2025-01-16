@@ -76,6 +76,21 @@ export const updateNote = async (note: Note): Promise<Note> => {
   }
 };
 
+export const getNoteCount = async (): Promise<number> => {
+  console.log('Getting note count');
+  try{
+    const response = await fetch('/api/notes/count');
+    if(!response.ok) {
+      throw new Error('HTTP error! Status: ${response.status}');
+    }
+    const temp = await response.text();
+    const count = parseInt(temp, 10);
+    return count;
+  } catch (error) {
+    console.error('Error fetching note count: ', error);
+    throw error;
+  }
+}
 // import { Note } from '../types/Note';
 
 // const testNotes: Note[] = [
