@@ -8,6 +8,7 @@ COPY gradlew .
 RUN chmod +x ./gradlew
 COPY gradle/wrapper/gradle-wrapper.properties ./gradle/wrapper/gradle-wrapper.properties
 COPY gradle/wrapper/gradle-wrapper.jar ./gradle/wrapper/gradle-wrapper.jar
+COPY checkstyle.xml /workspace/app/checkstyle.xml
 
 COPY build.gradle .
 

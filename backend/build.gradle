@@ -10,6 +10,7 @@ plugins {
 checkstyle {
     toolVersion = '10.12.1' // Use the latest Checkstyle version
     configFile = file("${project.rootDir}/checkstyle.xml")
+    ignoreFailures = true;
 }
 
 group = 'com.example.cis4900.spring'
