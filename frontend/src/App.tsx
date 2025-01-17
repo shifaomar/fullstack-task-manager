@@ -64,9 +64,9 @@ const App: React.FC = () => {
           How to use the TODO App
         </h2>
         <ul>
-          <li>To add a task, type it in the textbox and click enter.</li>
+          <li>To add a task, type it in the textbox and click on Add Note.</li>
           <li>
-            The number of pending and completed tasks is displayed on the page.
+            The number of tasks is displayed on the page, as "Note Count".
           </li>
         </ul>
       </section>
