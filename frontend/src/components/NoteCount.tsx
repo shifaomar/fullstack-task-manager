@@ -1,25 +1,29 @@
-import React, { useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import { getNoteCount } from '../services/noteService';
 
-const NoteCount: React.FC = () => {
-    const [count, setCount] = useState<number | null>(null);
+interface NoteCountProps {
+  refreshKey: number;
+}
 
-    useEffect(() => {
-        const fetchNotesCount = async () => {         
-        setCount(await getNoteCount());
+const NoteCount: React.FC<NoteCountProps> = ({ refreshKey }) => {
+  const [count, setCount] = useState<number | null>(null);
 
-        };
-        fetchNotesCount();
-      }, []);
-    return(
-        <div>
-            {count !== null ? (
-                <p>Note Count = {count}</p>
-            ) : (
-                <p>Loading...</p>
-            )}
-        </div>
-    );
+  useEffect(() => {
+    const fetchNotesCount = async () => {
+      setCount(await getNoteCount());
+    };
+    fetchNotesCount();
+  }, [refreshKey]);
+
+  return (
+    <div>
+      {count !== null ? (
+        <p>Note Count = {count}</p>
+      ) : (
+        <p>Loading...</p>
+      )}
+    </div>
+  );
 };
 
 export default NoteCount;

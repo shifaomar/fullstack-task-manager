@@ -33,6 +33,19 @@ const App: React.FC = () => {
       >
         <h1>TODO Notes Application</h1>
       </header>
+
+      {/* Note Count */}
+      <div
+        style={{
+          textAlign: "center",
+          margin: "1em 0",
+          fontSize: "1.2em",
+          color: "#444",
+        }}
+      >
+        <NoteCount refreshKey={refreshKey} />
+      </div>
+      
       {/* Instructions */}
       <section
         id="about"
