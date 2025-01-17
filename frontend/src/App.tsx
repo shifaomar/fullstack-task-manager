@@ -1,8 +1,14 @@
-import React from "react";
-import AddNote from "./components/AddNote";
-import NoteList from "./components/NoteList";
+import React, { useState } from 'react';
+import AddNote from './components/AddNote';
+import NoteList from './components/NoteList';
+import NoteCount from './components/NoteCount';
 
 const App: React.FC = () => {
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  // Define the callback to refresh the notes
+  const refreshNotes = () => setRefreshKey((prev) => prev + 1);
+
   return (
     <div
       className="App"
@@ -14,8 +20,8 @@ const App: React.FC = () => {
         padding: 0,
       }}
     >
-      {" "}
-      {/* On Display Instructions */}
+      
+      
       {/* Title */}
       <header
         style={{
@@ -51,8 +57,10 @@ const App: React.FC = () => {
           </li>
         </ul>
       </section>
-      <AddNote />
-      <NoteList />
+      
+      {/* Pass the callback as a prop */}
+      <AddNote onNoteAdded={refreshNotes} />
+      <NoteList key={refreshKey} />
     </div>
   );
 };
