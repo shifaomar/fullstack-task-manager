@@ -10,7 +10,7 @@ const AddNote: React.FC<AddNoteProps> = ({ onNoteAdded }) => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await addNote({ text });
+    await addNote({ text, progress: 'not started' });
     setText('');
     onNoteAdded(); // Trigger the refresh
   };

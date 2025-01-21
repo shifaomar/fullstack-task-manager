@@ -55,4 +55,16 @@ public class NotesServiceImpl implements NotesService {
     public Integer count() {
         return notesDao.getCount();
     }
+
+    @Override
+    public String updateProgress(Integer id, String progress){
+        try{
+            Note note = notesDao.findById(id).orElseThrow(() -> new RuntimeException("Note not found"));
+            note.setProgress(progress);
+            notesDao.save(note);
+            return "Progress modified";
+        } catch (Exception exception){
+            return exception.getMessage();
+        }
+    }
 }

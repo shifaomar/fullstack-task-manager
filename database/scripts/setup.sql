@@ -4,5 +4,6 @@ create table if not exists note
 (
     id int auto_increment comment 'Primary Key'
         primary key,
-    text varchar(255) null
+    text varchar(255) null,
+    progress carchar(50) default 'not started'
 );
