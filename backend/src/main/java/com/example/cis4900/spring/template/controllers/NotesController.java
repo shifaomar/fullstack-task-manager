@@ -53,4 +53,9 @@ public class NotesController {
     private @ResponseBody Integer count() {
         return notesService.count();
     }
+
+    @PutMapping("/update-progress/{id}")
+    private @ResponseBody String updateProgress(@PathVariable Integer id, @RequestBody String progress){
+        return notesService.updateProgress(id, progress);
+    }
 }

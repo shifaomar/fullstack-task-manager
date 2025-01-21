@@ -13,13 +13,16 @@ public class Note {
 
     private String text;
 
+    private String progress;
+
     public Note() {
 
     }
 
-    public Note(Integer id, String text) {
+    public Note(Integer id, String text, String progress) {
         this.id = id;
         this.text = text;
+        this.progress = progress;
     }
 
     public Integer getId() {
@@ -36,5 +39,13 @@ public class Note {
 
     public void setText(String text) {
         this.text = text;
+    }
+
+    public String getProgress(){
+        return progress;
+    }
+
+    public void setProgress(String progress){
+        this.progress = progress;
     }
 }

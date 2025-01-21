@@ -91,6 +91,19 @@ export const getNoteCount = async (): Promise<number> => {
     throw error;
   }
 }
+
+export const updateNoteProgress = async (id: number, progress: string): Promise<void> => {
+  const response = await fetch(`${API_URL}/update-progress/${id}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'text/plain',
+    },
+    body: progress,
+    });
+    if(!response.ok) {
+      throw new Error('Failed to update note progress');
+    }
+};
 // import { Note } from '../types/Note';
 
 // const testNotes: Note[] = [

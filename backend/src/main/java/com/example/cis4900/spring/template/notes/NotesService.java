@@ -15,4 +15,6 @@ public interface NotesService {
     public Iterable<Note> allNotes();
 
     public Integer count();
+
+    public String updateProgress(Integer id, String progress);
 }

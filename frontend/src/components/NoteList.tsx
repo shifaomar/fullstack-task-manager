@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { getAllNotes } from '../services/noteService';
+import { getAllNotes, updateNoteProgress} from '../services/noteService';
 import { Note } from '../types/Note';
 
 const NoteList: React.FC = () => {
@@ -10,10 +10,10 @@ const NoteList: React.FC = () => {
   useEffect(() => {
     const fetchNotes = async () => {
       try {
-        const notes = await getAllNotes();
-        console.log('Fetched notes:', notes); // Log the fetched notes
-        if (Array.isArray(notes)) {
-          setNotes(notes);
+        const fetchedNotes = await getAllNotes();
+        console.log('Fetched notes:', fetchedNotes); // Log the fetched notes
+        if (Array.isArray(fetchedNotes)) {
+          setNotes(fetchedNotes);
         } else {
           setError('Failed to fetch notes');
         }
@@ -27,6 +27,19 @@ const NoteList: React.FC = () => {
     fetchNotes();
   }, []);
 
+  const handleProgressUpdate = async (id: number, progress: string) => {
+    try {
+      await updateNoteProgress(id, progress);
+      const updatedNotes = notes.map((note) =>
+        note.id === id ? { ...note, progress } : note
+      );
+      setNotes(updatedNotes);
+    } catch (err) {
+      console.error('Error updating progress:', err);
+      setError('Failed to update progress');
+    }
+  };
+
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
 
@@ -37,6 +50,12 @@ const NoteList: React.FC = () => {
         {notes.map(note => (
           <li key={note.id}>
             <p>{note.text}</p>
+            <p>Progress: {note.progress}</p>
+            <div>
+              <button onClick={() => handleProgressUpdate(note.id, 'not started')}>Not Started</button>
+              <button onClick={() => handleProgressUpdate(note.id, 'in progress')}>In Progress</button>
+              <button onClick={() => handleProgressUpdate(note.id, 'done')}>Done</button>
+            </div>
           </li>
         ))}
       </ul>
