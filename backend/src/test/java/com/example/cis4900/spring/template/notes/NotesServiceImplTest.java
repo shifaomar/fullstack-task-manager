@@ -1,22 +1,27 @@
 package com.example.cis4900.spring.template.notes;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.*;
 
+import java.lang.StackWalker.Option;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import org.junit.jupiter.api.BeforeEach;
+// import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
+// import org.mockito.MockitoAnnotations;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.example.cis4900.spring.template.notes.dao.NotesDao;
 import com.example.cis4900.spring.template.notes.models.Note;
 
+@ExtendWith(MockitoExtension.class)
 public class NotesServiceImplTest {
 
     @Mock
@@ -25,10 +30,10 @@ public class NotesServiceImplTest {
     @InjectMocks
     private NotesServiceImpl notesService;
 
-    @BeforeEach
-    public void setUp() {
-        MockitoAnnotations.initMocks(this);
-    }
+    // @BeforeEach
+    // public void setUp() {
+    //     MockitoAnnotations.initMocks(this);
+    // }
 
     @Test
     public void testAddNote() {
@@ -96,5 +101,24 @@ public class NotesServiceImplTest {
         assertNotNull(result);
         assertEquals(expectedCount, result);
         verify(notesDao, times(1)).getCount();
+    }
+
+    @Test 
+    public void testUpdateProgress() {
+        String comNote = "Test note completed";
+        
+        // this sets up and populates the values of the note
+        Note note = new Note();
+        note.setId(1);
+        note.setText("Test note");
+        note.setProgress("Test note in progress");
+        when(notesDao.findById(1)).thenReturn(Optional.of(note));
+
+        String result = notesService.updateProgress(1, comNote);
+
+        assertEquals("Progress modified", result);
+        assertEquals(comNote, note.getProgress());
+        verify(notesDao, times(1)).findById(1);
+        verify(notesDao, times(1)).save(note);
     }
 }
