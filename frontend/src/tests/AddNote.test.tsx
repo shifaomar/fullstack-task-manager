@@ -1,6 +1,7 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import AddNote from './AddNote';
+import AddNote from '../components/AddNote';
 import { addNote } from '../services/noteService';
+import React from 'react';
 
 // Mock the `addNote` service function
 jest.mock('../services/noteService', () => ({

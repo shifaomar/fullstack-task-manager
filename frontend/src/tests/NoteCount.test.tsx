@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
-import NoteCount from './NoteCount';
+import NoteCount from '../components/NoteCount';
 import { getNoteCount } from '../services/noteService';
+import React from 'react';
 
 // Mock the `getNoteCount` service function
 jest.mock('../services/noteService', () => ({
