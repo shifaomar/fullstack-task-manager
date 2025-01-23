@@ -8,14 +8,14 @@ export default function setupProxy(app: import('express').Application): void {
     app.use(
         '/api',
         createProxyMiddleware({
-            target: process.env.BACKEND_PROXY || 'http://localhost:8080', // Default fallback
+            target: process.env.BACKEND_PROXY,
             changeOrigin: true,
             // Uncomment this section if path rewriting is needed
             // pathRewrite: {
             //     '^/api': '', // Remove /api from the request path
             // },
             onProxyReq: (proxyReq, req) => {
-                console.log('Proxying request to:', process.env.BACKEND_PROXY || 'http://localhost:8080');
+                console.log('Proxying request to:', 'http://localhost:8080');
                 console.log('Original request path:', req.originalUrl);
                 console.log('Proxied request path:', proxyReq.path);
             },
