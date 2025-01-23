@@ -25,7 +25,7 @@ describe('NoteList Component', () => {
     // Mock the API response also pass in the mockNotes var
     (getAllNotes as jest.Mock).mockResolvedValue(mockNotes);
     //Render
-    render(<NoteList />);
+    render(<NoteList filter='all'/>);
 
     // Wait for the notes to be displayed
     await waitFor(() => expect(screen.getByText('Test Note 1')).toBeInTheDocument());
@@ -36,7 +36,7 @@ describe('NoteList Component', () => {
     // Mock the API to simulate an error
     (getAllNotes as jest.Mock).mockRejectedValue(new Error('Failed to fetch notes'));
     //Render
-    render(<NoteList />);
+    render(<NoteList filter='all'/>);
 
     // Wait for the error message to be displayed
     await waitFor(() => expect(screen.getByText('Failed to fetch notes')).toBeInTheDocument());
@@ -46,7 +46,7 @@ describe('NoteList Component', () => {
     // Mock the API to simulate loading scenario
     (getAllNotes as jest.Mock).mockResolvedValueOnce(undefined);
     //render
-    render(<NoteList />);
+    render(<NoteList filter='all'/>);
     //Wait for the loading text
     expect(screen.getByText(/Loading.../i)).toBeInTheDocument();
   });
@@ -58,7 +58,7 @@ describe('NoteList Component', () => {
     //Mock the update of the note progress
     (updateNoteProgress as jest.Mock).mockResolvedValue(undefined);
     //Render
-    render(<NoteList />);
+    render(<NoteList filter='all'/>);
   
     // Wait for the initial note to be displayed
     await waitFor(() => expect(screen.getByText('Test Note')).toBeInTheDocument());
@@ -82,11 +82,11 @@ describe('NoteList Component', () => {
     ];
     (getAllNotes as jest.Mock).mockResolvedValue(mockNotes);
 
-    render(<NoteList />);
+    render(<NoteList filter="in progress" />);
 
     // Simulate selecting a filter (e.g., dropdown or button)
-    const filterDropdown = screen.getByLabelText(/Filter by Status/i); // Assuming a dropdown exists
-    fireEvent.change(filterDropdown, { target: { value: 'in progress' } });
+    // const filterDropdown = screen.getByLabelText(/Filter by Status/i); // Assuming a dropdown exists
+    // fireEvent.change(filterDropdown, { target: { value: 'in progress' } });
 
     // Verify that only filtered tasks are displayed
     await waitFor(() => expect(screen.getByText('Task 2')).toBeInTheDocument());
