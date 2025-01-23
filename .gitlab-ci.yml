@@ -18,7 +18,7 @@ build-backend:
   image: eclipse-temurin
   script:
     - cd backend
-    - gradle clean build -x test -x check
+    - ./gradlew clean build -x test -x check
   rules:
     - when: always
   allow_failure: false
@@ -30,7 +30,7 @@ lint_frontend:
   script:
     - cd frontend 
     - npm install  # Installing dependencies
-    - npx eslint . --ext .js,.jsx # Running eslint on the entire project
+    - npx eslint . --ext .js,.jsx,.ts,.tsx # Running eslint 
   # Ensure that the pipeline fails if any errors occur during testing
   rules:
     - when: always
