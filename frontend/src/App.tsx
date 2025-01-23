@@ -66,7 +66,7 @@ const App: React.FC = () => {
         <ul>
           <li>To add a task, type it in the textbox and click on Add Note.</li>
           <li>
-            The number of tasks is displayed on the page, as "Note Count".
+            The number of tasks is displayed on the page, as &quot;Note Count&quot;.
           </li>
         </ul>
       </section>

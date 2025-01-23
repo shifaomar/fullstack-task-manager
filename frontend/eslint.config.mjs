@@ -17,6 +17,11 @@ export default [
     plugins: {
       prettier: eslintPluginPrettier,
     },
+	settings: {
+	react: {
+	  version: "detect" // Automatically detects the installed React version
+	}
+	},
     rules: {
       "prettier/prettier": ["error"],
       "@typescript-eslint/no-explicit-any": ["error"],
