@@ -5,6 +5,7 @@ import NoteCount from './components/NoteCount';
 
 const App: React.FC = () => {
   const [refreshKey, setRefreshKey] = useState(0);
+  const [filter, setFilter] = useState<string>('all'); // State for the filter
 
   // Define the callback to refresh the notes
   const refreshNotes = () => setRefreshKey((prev) => prev + 1);
@@ -20,8 +21,6 @@ const App: React.FC = () => {
         padding: 0,
       }}
     >
-      
-      
       {/* Title */}
       <header
         style={{
@@ -71,9 +70,30 @@ const App: React.FC = () => {
         </ul>
       </section>
       
-      {/* Pass the callback as a prop */}
+      {/* Filter Dropdown */}
+      <div style={{ textAlign: "center", margin: "1em 0" }}>
+        <label htmlFor="filter">Filter Tasks: </label>
+        <select
+          id="filter"
+          value={filter}
+          onChange={(e) => setFilter(e.target.value)}
+          style={{
+            padding: "0.5em",
+            borderRadius: "4px",
+            border: "1px solid #ccc",
+            fontSize: "1em",
+          }}
+        >
+          <option value="all">All</option>
+          <option value="not started">Not Started</option>
+          <option value="in progress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+      </div>
+
+      {/* Pass the callback and filter as props */}
       <AddNote onNoteAdded={refreshNotes} />
-      <NoteList key={refreshKey} />
+      <NoteList key={refreshKey} filter={filter} />
     </div>
   );
 };

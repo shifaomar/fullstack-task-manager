@@ -1,8 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { getAllNotes, updateNoteProgress} from '../services/noteService';
+import { getAllNotes, updateNoteProgress } from '../services/noteService';
 import { Note } from '../types/Note';
 
-const NoteList: React.FC = () => {
+interface NoteListProps {
+  filter: string; // Prop for filtering tasks
+}
+
+const NoteList: React.FC<NoteListProps> = ({ filter }) => {
   const [notes, setNotes] = useState<Note[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -11,7 +15,6 @@ const NoteList: React.FC = () => {
     const fetchNotes = async () => {
       try {
         const fetchedNotes = await getAllNotes();
-        console.log('Fetched notes:', fetchedNotes); // Log the fetched notes
         if (Array.isArray(fetchedNotes)) {
           setNotes(fetchedNotes);
         } else {
@@ -40,6 +43,10 @@ const NoteList: React.FC = () => {
     }
   };
 
+  // Filter notes based on the selected filter
+  const filteredNotes =
+    filter === 'all' ? notes : notes.filter((note) => note.progress === filter);
+
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
 
@@ -47,7 +54,7 @@ const NoteList: React.FC = () => {
     <div>
       <h2>All Notes</h2>
       <ul>
-        {notes.map(note => (
+        {filteredNotes.map(note => (
           <li key={note.id}>
             <p>{note.text}</p>
             <p>Progress: {note.progress}</p>
@@ -58,6 +65,9 @@ const NoteList: React.FC = () => {
             </div>
           </li>
         ))}
+        {filteredNotes.length === 0 && (
+          <p style={{ textAlign: "center" }}>No tasks match the selected filter.</p>
+        )}
       </ul>
     </div>
   );
