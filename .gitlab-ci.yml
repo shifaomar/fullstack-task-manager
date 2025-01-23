@@ -26,7 +26,7 @@ build-backend:
 #Define the lint stage
 lint_frontend:
   stage: lint
-  image: node:16
+  image: node:18
   script:
     - cd frontend 
     - npm install  # Installing dependencies
