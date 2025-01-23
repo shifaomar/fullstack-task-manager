@@ -30,32 +30,32 @@ public class NotesController {
     }
 
     @GetMapping("/get/{id}")
-    private @ResponseBody Note getNote(@PathVariable Integer id) {
+    protected @ResponseBody Note getNote(@PathVariable Integer id) {
         return notesService.getNote(id);
     }
 
     @PutMapping("/update")
-    private @ResponseBody String updateNote(@RequestBody Note updatedNote) {
+    protected @ResponseBody String updateNote(@RequestBody Note updatedNote) {
         return notesService.updateNote(updatedNote);
     }
 
     @DeleteMapping("/delete/{id}")
-    private @ResponseBody String deleteNote(@PathVariable Integer id) {
+    protected @ResponseBody String deleteNote(@PathVariable Integer id) {
         return notesService.deleteNote(id);
     }
 
     @GetMapping("/all")
-    private @ResponseBody Iterable<Note> allNotes() {
+    protected @ResponseBody Iterable<Note> allNotes() {
         return notesService.allNotes();
     }
 
     @GetMapping("/count")
-    private @ResponseBody Integer count() {
+    protected @ResponseBody Integer count() {
         return notesService.count();
     }
 
     @PutMapping("/update-progress/{id}")
-    private @ResponseBody String updateProgress(@PathVariable Integer id, @RequestBody String progress){
+    protected @ResponseBody String updateProgress(@PathVariable Integer id, @RequestBody String progress){
         return notesService.updateProgress(id, progress);
     }
 }
