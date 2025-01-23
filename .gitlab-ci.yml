@@ -30,7 +30,7 @@ lint_frontend:
   script:
     - cd frontend 
     - npm install  # Installing dependencies
-    - npx eslint . --ext .js,.jsx,.ts,.tsx # Running eslint 
+    - npx eslint . # Running eslint 
   # Ensure that the pipeline fails if any errors occur during testing
   rules:
     - when: always
