@@ -1,15 +1,28 @@
 # Define the stages of the CI pipeline
 stages:
-  - lint
   - build
-  - test_springboot
-  - test_python
+  - lint
+  # - test_springboot
+  # - test_python
 
-# Set environment variables or configuration options
-variables:
-  # Disable Gradle Daemon to avoid potential issues with CI environment
-  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+# # Set environment variables or configuration options
+# variables:
+#   # Disable Gradle Daemon to avoid potential issues with CI environment
+#   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
  
+
+
+#Define the build stage
+build-backend:
+  stage: build
+  image: eclipse-temurin
+  script:
+    - cd backend
+    - gradle clean build -x test -x check
+  rules:
+    - when: always
+  allow_failure: false
+
 #Define the lint stage
 lint_frontend:
   stage: lint
@@ -17,7 +30,7 @@ lint_frontend:
   script:
     - cd frontend 
     - npm install  # Installing dependencies
-    - npx eslint . # Running eslint on the entire project
+    - npx eslint . --ext .js,.jsx # Running eslint on the entire project
   # Ensure that the pipeline fails if any errors occur during testing
   rules:
     - when: always
@@ -28,28 +41,13 @@ lint_backend:
   image: eclipse-temurin
   script:
     - cd backend  
-    - ./gradlew checkstyleMain checkstyleTest  # Running Checkstyle
+    - ./gradlew check  # Running Checkstyle
   # Ensure that the pipeline fails if any errors occur during testing
   rules:
     - when: always
       allow_failure: false
 
- 
 
-# Define the build stage
-build:
-  stage: build
-  image: eclipse-temurin
-  # Script to execute for the build stage
-  script:
-    - cd backend
-    # Execute Gradle build excluding tests
-    - ./gradlew build -x test
-  # Define artifacts to be preserved from this stage
-  artifacts:
-    paths:
-      # Specify the path to the generated JAR file
-      - backend/build/libs/*.jar
  
 # # Define the test stage for Spring Boot application
 # test_springboot:
