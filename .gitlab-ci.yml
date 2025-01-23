@@ -27,14 +27,14 @@ build-backend:
 lint_frontend:
   stage: lint
   image: node:18
+  before_script:
+    - cd frontend
+    - npm ci # setup CI environment
   script:
-    - cd frontend 
-    - npm install  # Installing dependencies
-    - npx eslint . --fix # Running eslint 
-  # Ensure that the pipeline fails if any errors occur during testing
+    - npx eslint . --fix # Running ESLint with autofix
   rules:
     - when: always
-      allow_failure: false
+  allow_failure: false # Fail pipeline on linting errors
 
 lint_backend:
   stage: lint
