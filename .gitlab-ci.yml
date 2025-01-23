@@ -79,4 +79,3 @@ lint_backend:
 #     - when: always
 #       allow_failure: false
  
- # This is Judi's code from the sharepoint
