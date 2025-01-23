@@ -2,9 +2,9 @@ import { createProxyMiddleware } from 'http-proxy-middleware';
 
 /**
  * Sets up a proxy middleware for the application.
- * @param {import('express').Application} app - The Express application instance.
+ * @param {Object} app - The Express application instance.
  */
-export default function setupProxy(app: import('express').Application): void {
+export default function setupProxy(app) {
     app.use(
         '/api',
         createProxyMiddleware({
