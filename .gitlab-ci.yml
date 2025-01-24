@@ -30,8 +30,7 @@ lint_frontend:
   script:
     - cd frontend
     - npm ci # setup CI environment
-    - npm install --save-dev @types/express
-    - npm install --save-dev @types/node
+    
     - npx eslint . --fix # Running ESLint with autofix
   rules:
     - when: always
