@@ -12,10 +12,18 @@ export default [
     files: ["**/*.{js,mjs,cjs,ts,jsx,tsx}"],
     languageOptions: {
       parser: tsParser, // Use the TypeScript parser
-      globals: globals.browser,
+      globals: {
+        ...globals.node, // Add Node.js globals
+        ...globals.browser, // Add browser globals
+      },
     },
     plugins: {
       prettier: eslintPluginPrettier,
+    },
+    settings: {
+      react: {
+        version: "detect", // Automatically detects the installed React version
+      },
     },
     rules: {
       "prettier/prettier": ["error"],

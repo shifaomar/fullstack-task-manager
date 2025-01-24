@@ -1,24 +1,30 @@
-const { createProxyMiddleware } = require('http-proxy-middleware');
-module.exports = function (app) {
+import { createProxyMiddleware } from 'http-proxy-middleware';
+
+/**
+ * Sets up a proxy middleware for the application.
+ * @param {Object} app - The Express application instance.
+ */
+export default function setupProxy(app) {
     app.use(
         '/api',
         createProxyMiddleware({
             target: process.env.BACKEND_PROXY,
-            changeOrigin: true, //stop here for original
+            changeOrigin: true,
+            // Uncomment this section if path rewriting is needed
             // pathRewrite: {
-            //     '^/api': '', // remove /api from the request path
+            //     '^/api': '', // Remove /api from the request path
             // },
-            onProxyReq: (proxyReq, req, res) => {
+            onProxyReq: (proxyReq, req) => {
                 console.log('Proxying request to:', 'http://localhost:8080');
                 console.log('Original request path:', req.originalUrl);
                 console.log('Proxied request path:', proxyReq.path);
-              },
-            onError: (err, req, res) => {
+            },
+            onError: (err) => {
                 console.error('Proxy error:', err);
-              },
-            onProxyRes: (proxyRes, req, res) => {
+            },
+            onProxyRes: (proxyRes) => {
                 console.log('Received response from target:', proxyRes.statusCode);
-              },
-            })
-          );
-        };
+            },
+        })
+    );
+}

@@ -1,0 +1,83 @@
+# Define the stages of the CI pipeline
+stages:
+  - build
+  - lint
+  # - test_springboot
+  # - test_python
+
+# # Set environment variables or configuration options
+# variables:
+#   # Disable Gradle Daemon to avoid potential issues with CI environment
+#   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+ 
+
+
+#Define the build stage
+build-backend:
+  stage: build
+  image: eclipse-temurin
+  script:
+    - cd backend
+    - ./gradlew clean build -x test -x check
+  rules:
+    - when: always
+  allow_failure: false
+
+#Define the lint stage
+lint_frontend:
+  stage: lint
+  image: node:18
+  script:
+    - cd frontend
+    - npm ci # setup CI environment
+    - npm install --save-dev @types/express
+    - npm install --save-dev @types/node
+    - npx eslint . --fix # Running ESLint with autofix
+  rules:
+    - when: always
+  allow_failure: false # Fail pipeline on linting errors
+
+
+lint_backend:
+  stage: lint
+  image: eclipse-temurin
+  script:
+    - cd backend  
+    - ./gradlew check  # Running Checkstyle
+  # Ensure that the pipeline fails if any errors occur during testing
+  rules:
+    - when: always
+      allow_failure: false
+
+
+ 
+# # Define the test stage for Spring Boot application
+# test_springboot:
+#   stage: test_springboot
+#   image: eclipse-temurin
+#   # Script to execute for the test stage
+#   script:
+#     - cd spring
+#     # Run Gradle tests
+#     - ./gradlew test
+#   # Ensure that the pipeline fails if any errors occur during testing
+#   rules:
+#     - when: always
+#       allow_failure: false
+ 
+# # Define the test stage for Python
+# test_python:
+#   stage: test_python
+#   image: python:3.9
+#   # Script to execute for the test stage
+#   script:
+#     - cd python
+#     # Install dependencies
+#     - pip install -r requirements.txt
+#     # Run pytest
+#     - pytest
+#   # Ensure that the pipeline fails if any errors occur during testing
+#   rules:
+#     - when: always
+#       allow_failure: false
+ 
