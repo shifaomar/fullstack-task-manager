@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import NoteList from '../components/NoteList';
 import { getAllNotes, updateNoteProgress } from '../services/noteService';
 import React from 'react';

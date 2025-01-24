@@ -1,5 +1,5 @@
 //Imports
-import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import AddNote from '../components/AddNote';
 import { addNote } from '../services/noteService';
 import React from 'react';
