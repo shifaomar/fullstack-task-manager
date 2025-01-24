@@ -1,11 +1,11 @@
-const { createProxyMiddleware } = require('http-proxy-middleware');
+import { createProxyMiddleware } from 'http-proxy-middleware';
 
 /**
  * Sets up a proxy middleware for the application.
- * @param {Express} app - The Express application instance.
+ * @param {import('express').Express} app - The Express application instance.
  * @returns {void}
  */
-module.exports = function setupProxy(app) {
+export default function setupProxy(app) {
     app.use(
         '/api',
         createProxyMiddleware({
@@ -24,4 +24,4 @@ module.exports = function setupProxy(app) {
             },
         })
     );
-};
+}
