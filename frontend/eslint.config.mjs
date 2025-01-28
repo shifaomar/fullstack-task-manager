@@ -9,8 +9,10 @@ import prettierConfig from "eslint-config-prettier";
 /** @type {import('eslint').Linter.FlatConfig[]} */
 export default [
   {
+    ignores: ["src/setupProxy.js"],
+  },
+  {
     files: ["**/*.{js,mjs,cjs,ts,jsx,tsx}"],
-    ignores: ["frontend/src/setupProxy.js"],
     languageOptions: {
       parser: tsParser, // Use the TypeScript parser
       globals: {
