@@ -10,6 +10,7 @@ import prettierConfig from "eslint-config-prettier";
 export default [
   {
     files: ["**/*.{js,mjs,cjs,ts,jsx,tsx}"],
+    ignores: ["frontend/src/setupProxy.js"],
     languageOptions: {
       parser: tsParser, // Use the TypeScript parser
       globals: {
