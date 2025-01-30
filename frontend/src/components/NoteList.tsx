@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { getAllNotes, updateNoteProgress } from '../services/noteService';
+import { getAllNotes, getNotesSortedByDueDateAsc, getNotesSortedByDueDateDesc, 
+  getNotesSortedByProgressAsc, getNotesSortedByProgressDesc, updateNoteProgress } from '../services/noteService';
 import { Note } from '../types/Note';
 
 interface NoteListProps {
@@ -10,25 +11,30 @@ const NoteList: React.FC<NoteListProps> = ({ filter }) => {
   const [notes, setNotes] = useState<Note[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [sortBy, setSortBy] = useState<string>('default');
 
   useEffect(() => {
-    const fetchNotes = async () => {
-      try {
-        const fetchedNotes = await getAllNotes();
-        if (Array.isArray(fetchedNotes)) {
-          setNotes(fetchedNotes);
-        } else {
-          setError('Failed to fetch notes');
-        }
-      } catch (err) {
-        console.error('Error fetching notes:', err);
-        setError('Failed to fetch notes');
-      } finally {
-        setLoading(false);
-      }
-    };
     fetchNotes();
-  }, []);
+  }, [sortBy]);
+
+  const fetchNotes = async () => {
+    setLoading(true);
+    try {
+      let fetchedNotes: Note[] = [];
+      if (sortBy === 'dueDateAsc') fetchedNotes = await getNotesSortedByDueDateAsc();
+      else if (sortBy === 'dueDateDesc') fetchedNotes = await getNotesSortedByDueDateDesc();
+      else if (sortBy === 'progressAsc') fetchedNotes = await getNotesSortedByProgressAsc();
+      else if (sortBy === 'progressDesc') fetchedNotes = await getNotesSortedByProgressDesc();
+      else fetchedNotes = await getAllNotes();
+
+      setNotes(fetchedNotes);
+    } catch (err) {
+      console.error('Error fetching notes:', err);
+      setError('Failed to fetch notes');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleProgressUpdate = async (id: number, progress: string) => {
     try {
@@ -53,11 +59,26 @@ const NoteList: React.FC<NoteListProps> = ({ filter }) => {
   return (
     <div>
       <h2>All Notes</h2>
+
+       {/* Sorting Dropdown */}
+       <div style={{ marginBottom: '1em' }}>
+        <label>Sort by: </label>
+        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+          <option value="default">Default</option>
+          <option value="dueDateAsc">Due Date (Earliest First)</option>
+          <option value="dueDateDesc">Due Date (Latest First)</option>
+          <option value="progressAsc">Progress (Ascending)</option>
+          <option value="progressDesc">Progress (Descending)</option>
+        </select>
+      </div>
+
+
       <ul>
         {filteredNotes.map(note => (
           <li key={note.id}>
-            <p>{note.text}</p>
-            <p>Progress: {note.progress}</p>
+            <p><strong>Text:</strong> {note.text}</p>
+            <p><strong>Progress:</strong> {note.progress}</p>
+            <p><strong>Due Date:</strong> {note.dueDate ? note.dueDate : "No due date set"}</p>
             <div>
               <button onClick={() => handleProgressUpdate(note.id, 'not started')}>Not Started</button>
               <button onClick={() => handleProgressUpdate(note.id, 'in progress')}>In Progress</button>

@@ -35,7 +35,7 @@ export const getNote = async (id: number): Promise<Note> => {
   }
 };
 
-export const addNote = async (note: Omit<Note, 'id'>): Promise<string> => {
+export const addNote = async (note: { text: string; progress: string; dueDate?: string }) => {
   try {
     const response = await fetch(`${API_URL}/add`, {
       method: 'POST',
@@ -103,6 +103,22 @@ export const updateNoteProgress = async (id: number, progress: string): Promise<
     if(!response.ok) {
       throw new Error('Failed to update note progress');
     }
+};
+
+export const getNotesSortedByDueDateAsc = async () => {
+  return fetch("/api/notes/sorted/due-date/asc").then((res) => res.json());
+};
+
+export const getNotesSortedByDueDateDesc = async () => {
+  return fetch("/api/notes/sorted/due-date/desc").then((res) => res.json());
+};
+
+export const getNotesSortedByProgressAsc = async () => {
+  return fetch("/api/notes/sorted/progress/asc").then((res) => res.json());
+};
+
+export const getNotesSortedByProgressDesc = async () => {
+  return fetch("/api/notes/sorted/progress/desc").then((res) => res.json());
 };
 // import { Note } from '../types/Note';
 
