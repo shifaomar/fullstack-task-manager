@@ -15,4 +15,4 @@ RUN pip install -r requirements.txt
 COPY DataIngester.py .
 
 # command to run the script once and keep the container running
-CMD ["sh", "-c", "python DataIngester.py && tail -f /dev/null"]
+CMD ["sh", "-c", "sleep 20 && python DataIngester.py && tail -f /dev/null"]

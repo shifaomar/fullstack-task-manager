@@ -50,6 +50,16 @@ lint_backend:
       allow_failure: false
 
 
+test_python_ingester:
+  stage: lint
+  image: python:3.9
+  script:
+    - cd python-ingester
+    - pip install -r requirements.txt
+    - pytest IngesterTest.py
+  rules:
+    - when: always
+  allow_failure: false
  
 # # Define the test stage for Spring Boot application
 # test_springboot:
