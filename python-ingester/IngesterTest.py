@@ -1,5 +1,5 @@
 import pytest
-from data_ingester import DataIngester
+from DataIngester import DataIngester
 
 @pytest.fixture
 def ingester():
