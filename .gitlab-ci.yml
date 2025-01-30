@@ -51,7 +51,7 @@ lint_backend:
 
 
 test_python_ingester:
-  stage: test
+  stage: lint
   image: python:3.9
   services:
     - name: mysql:latest
