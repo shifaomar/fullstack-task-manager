@@ -68,11 +68,12 @@ test_python_ingester:
     - echo "Waiting for MySQL..."
     - TIMEOUT=60
     - START_TIME=$(date +%s)
-    - until mysqladmin ping -h"database" --silent; do
-        sleep 2;
-        echo "Waiting for MySQL...";
+    - while ! mysqladmin ping -h"database" --silent; do
+        sleep 2
+        echo "Waiting for MySQL..."
         CURRENT_TIME=$(date +%s)
-        if [ $((CURRENT_TIME - START_TIME)) -ge $TIMEOUT ]; then
+        ELAPSED_TIME=$((CURRENT_TIME - START_TIME))
+        if [ "$ELAPSED_TIME" -ge "$TIMEOUT" ]; then
           echo "Timeout reached! MySQL is not responding."
           exit 1
         fi
