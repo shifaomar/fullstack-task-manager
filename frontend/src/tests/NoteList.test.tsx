@@ -71,7 +71,11 @@ describe('NoteList Component', () => {
     (getAllNotes as jest.Mock).mockResolvedValue([{ id: 1, text: 'Test Note', progress: 'in progress' }]);
   
     // Wait for the updated status to be displayed
-    await waitFor(() => expect(screen.getByText('Progress: in progress')).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByText('in progress')).toBeInTheDocument()
+    );
+    
+    
   });
   //Filter test
   it('should filter the notes based on their status', async () => {

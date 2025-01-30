@@ -12,7 +12,7 @@ jest.mock('../services/noteService', () => ({
 //The tests for add note
 describe('AddNote Component', () => {
   //Intializations for mock data for testing 
-  const mockNote = { text: 'Test Note', progress: 'not started'};
+  const mockNote = { text: 'Test Note', progress: 'not started', dueDate: ''};
   const onNoteAdded = jest.fn();
   //Function to render the component and return elements
   const setup = () => {
