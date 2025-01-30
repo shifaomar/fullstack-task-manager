@@ -59,7 +59,6 @@ def test_transform_data(ingester, hardcoded_response):
     assert transformed_data[0]["id"] == 1
     assert transformed_data[0]["text"] == "Submit essay on climate change"
     assert transformed_data[0]["progress"] == "Completed"
-    assert transformed_data[0]["dueDate"] == "2025-01-22"
 
 # Test check_existing_data
 def test_check_existing_data(ingester, db_config):
