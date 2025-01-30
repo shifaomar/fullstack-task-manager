@@ -51,7 +51,7 @@ lint_backend:
 
 
 test_python_ingester:
-  stage: lint
+  stage: test
   image: python:3.9
   services:
     - name: mysql:latest
@@ -62,8 +62,17 @@ test_python_ingester:
     MYSQL_USER: root
     MYSQL_PASSWORD: pwd
   script:
+    # Install MySQL client
     - apt-get update && apt-get install -y default-mysql-client
+    
+    # Wait for MySQL to be ready before running tests
+    - echo "Waiting for MySQL..."
+    - until mysqladmin ping -h"database" --silent; do sleep 2; echo "Waiting..."; done
+
+    # Create database if it does not exist
     - mysql --host=database --user=root --password=pwd -e "CREATE DATABASE IF NOT EXISTS template_db;"
+
+    # Run Python tests
     - cd python-ingester
     - pip install -r requirements.txt
     - pytest IngesterTest.py

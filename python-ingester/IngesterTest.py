@@ -10,7 +10,7 @@ def ingester():
 @pytest.fixture
 def db_config():
     return {
-        "host": "localhost",
+        "host": "database",
         "user": "root",
         "password": "pwd",
         "database": "template_db",
