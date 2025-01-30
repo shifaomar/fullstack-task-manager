@@ -2,6 +2,7 @@
 stages:
   - build
   - lint
+  - test
   # - test_springboot
   # - test_python
 
@@ -47,47 +48,68 @@ lint_backend:
   # Ensure that the pipeline fails if any errors occur during testing
   rules:
     - when: always
-      allow_failure: false
+  allow_failure: false
 
-
-test_python_ingester:
-  stage: lint
-  image: python:3.9
+# Define the test stage for frontend
+test-frontend:
+  stage: test
+  image: node:18
+  # Script to execute for the test stage
   script:
-    - cd python-ingester
-    - pip install -r requirements.txt
-    - pytest IngesterTest.py
+    - cd frontend
+    - npm ci # setup CI environment
+    - npm install --save-dev @types/express
+    - npm install --save-dev @types/node
+    - npm test -- --coverage
+  artifacts:
+    paths:
+      - frontend/coverage
+  # Ensure that the pipeline fails if any errors occur during testing
+  rules:
+    - when: always
+  coverage: '/All\sfiles.*?\s+([\d\.]+)/'
+  allow_failure: false
+
+# Define the test stage for backend
+test-backend:
+  stage: test
+  image: gradle:7.5-jdk17
+  script:
+    - cd backend
+    - ./gradlew clean test
+    - ./gradlew jacocoTestReport
+    - awk -F"," '{ instructions += $4 + $5; covered += $5 } END { print covered, "/", instructions, " instructions covered"; print "Total coverage:", 100*covered/instructions,  "%"}' build/reports/jacoco/test/jacocoTestReport.csv
+  artifacts:
+    paths:
+      - backend/build/reports/jacoco/test
+  rules:
+    - when: always
+  coverage: '/Coverage:\s*([\d.]+)%/'
+  allow_failure: false
+
+ 
+# # Define the test stage for Python
+test-ingester:
+  stage: test
+  image: python:3.11-slim
+  # Script to execute for the test stage
+  before_script:
+    # Install dependencies
+    - pip install --upgrade pip
+    - pip install -r python-ingester/requirements.txt
+  script:
+    - cd python-ingester 
+    # Run pytest
+    - pytest --cov
+    - pytest --junitxml=report.xml
+  # Ensure that the pipeline fails if any errors occur during testing
+  artifacts:
+    paths: 
+      - python-ingester/report.xml
+      - pathon-ingester/.coverage
+    reports:
+      junit: python-ingester/report.xml
   rules:
     - when: always
   allow_failure: false
- 
-# # Define the test stage for Spring Boot application
-# test_springboot:
-#   stage: test_springboot
-#   image: eclipse-temurin
-#   # Script to execute for the test stage
-#   script:
-#     - cd spring
-#     # Run Gradle tests
-#     - ./gradlew test
-#   # Ensure that the pipeline fails if any errors occur during testing
-#   rules:
-#     - when: always
-#       allow_failure: false
- 
-# # Define the test stage for Python
-# test_python:
-#   stage: test_python
-#   image: python:3.9
-#   # Script to execute for the test stage
-#   script:
-#     - cd python
-#     # Install dependencies
-#     - pip install -r requirements.txt
-#     # Run pytest
-#     - pytest
-#   # Ensure that the pipeline fails if any errors occur during testing
-#   rules:
-#     - when: always
-#       allow_failure: false
  
