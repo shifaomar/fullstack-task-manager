@@ -62,17 +62,23 @@ test_python_ingester:
     MYSQL_USER: root
     MYSQL_PASSWORD: pwd
   script:
-    # Install MySQL client
     - apt-get update && apt-get install -y default-mysql-client
-    
-    # Wait for MySQL to be ready before running tests
+    - echo "Checking MySQL logs..."
+    - docker logs $(docker ps -q --filter ancestor=mysql:latest) || true
     - echo "Waiting for MySQL..."
-    - until mysqladmin ping -h"database" --silent; do sleep 2; echo "Waiting..."; done
-
-    # Create database if it does not exist
+    - TIMEOUT=60
+    - START_TIME=$(date +%s)
+    - until mysqladmin ping -h"database" --silent; do
+        sleep 2;
+        echo "Waiting for MySQL...";
+        CURRENT_TIME=$(date +%s)
+        if [ $((CURRENT_TIME - START_TIME)) -ge $TIMEOUT ]; then
+          echo "Timeout reached! MySQL is not responding."
+          exit 1
+        fi
+      done
+    - echo "MySQL is ready!"
     - mysql --host=database --user=root --password=pwd -e "CREATE DATABASE IF NOT EXISTS template_db;"
-
-    # Run Python tests
     - cd python-ingester
     - pip install -r requirements.txt
     - pytest IngesterTest.py
