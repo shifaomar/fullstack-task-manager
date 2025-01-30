@@ -3,6 +3,8 @@ package com.example.cis4900.spring.template.controllers;
 import com.example.cis4900.spring.template.notes.NotesService;
 import com.example.cis4900.spring.template.notes.models.Note;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -58,4 +60,25 @@ public class NotesController {
     protected @ResponseBody String updateProgress(@PathVariable Integer id, @RequestBody String progress){
         return notesService.updateProgress(id, progress);
     }
+
+    @GetMapping("/sorted/due-date/asc")
+    protected @ResponseBody List<Note> getNotesSortedByDueDateAsc() {
+        return notesService.getNotesSortedByDueDateAsc();
+    }
+
+    @GetMapping("/sorted/due-date/desc")
+    protected @ResponseBody List<Note> getNotesSortedByDueDateDesc() {
+        return notesService.getNotesSortedByDueDateDesc();
+    }
+
+    @GetMapping("/sorted/progress/asc")
+    protected @ResponseBody List<Note> getNotesSortedByProgressAsc() {
+        return notesService.getNotesSortedByProgressAsc();
+    }
+
+    @GetMapping("/sorted/progress/desc")
+    protected @ResponseBody List<Note> getNotesSortedByProgressDesc() {
+        return notesService.getNotesSortedByProgressDesc();
+    }
+    
 }

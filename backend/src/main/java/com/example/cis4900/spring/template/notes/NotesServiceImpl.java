@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 import com.example.cis4900.spring.template.notes.dao.NotesDao;
 import com.example.cis4900.spring.template.notes.models.Note;
 
+import java.util.List;
+
 @Service
 public class NotesServiceImpl implements NotesService {
     @Autowired
@@ -66,5 +68,25 @@ public class NotesServiceImpl implements NotesService {
         } catch (Exception exception){
             return exception.getMessage();
         }
+    }
+
+    @Override
+    public List<Note> getNotesSortedByDueDateAsc() {
+        return notesDao.findAllByOrderByDueDateAsc();
+    }
+
+    @Override
+    public List<Note> getNotesSortedByDueDateDesc() {
+        return notesDao.findAllByOrderByDueDateDesc();
+    }
+
+    @Override
+    public List<Note> getNotesSortedByProgressAsc() {
+        return notesDao.findAllByOrderByProgressAsc();
+    }
+
+    @Override
+    public List<Note> getNotesSortedByProgressDesc() {
+        return notesDao.findAllByOrderByProgressDesc();
     }
 }

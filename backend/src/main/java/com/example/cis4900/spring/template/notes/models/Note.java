@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import java.time.LocalDate;
 
 @Entity // This tells Hibernate to make a table out of this class
 public class Note {
@@ -15,14 +16,17 @@ public class Note {
 
     private String progress;
 
+    private LocalDate dueDate;
+
     public Note() {
 
     }
 
-    public Note(Integer id, String text, String progress) {
+    public Note(Integer id, String text, String progress, LocalDate dueDate) {
         this.id = id;
         this.text = text;
         this.progress = progress;
+        this.dueDate = dueDate;
     }
 
     public Integer getId() {
@@ -47,5 +51,13 @@ public class Note {
 
     public void setProgress(String progress){
         this.progress = progress;
+    }
+
+    public LocalDate getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
     }
 }
