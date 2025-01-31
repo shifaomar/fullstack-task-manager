@@ -1,25 +1,34 @@
-##  Start with a base image from Eclipse Temurin (a distribution of OpenJDK) with Alpine 
-FROM eclipse-temurin:21-jammy as build
+# Stage 1: Build the application
+FROM eclipse-temurin:21-jammy AS build
 WORKDIR /workspace/app
 
-
-## Copy neccessary files for building the java project
+# Copy necessary files for building the Java project
 COPY gradlew .
-RUN chmod +x ./gradlew
-COPY gradle/wrapper/gradle-wrapper.properties ./gradle/wrapper/gradle-wrapper.properties
-COPY gradle/wrapper/gradle-wrapper.jar ./gradle/wrapper/gradle-wrapper.jar
-COPY checkstyle.xml /workspace/app/checkstyle.xml
+# Copy the Gradle wrapper files into the proper subdirectory
+COPY gradle/wrapper/gradle-wrapper.properties gradle/wrapper/gradle-wrapper.properties
+COPY gradle/wrapper/gradle-wrapper.jar gradle/wrapper/gradle-wrapper.jar
 
+# Ensure the Gradle wrapper is executable (only need to do this once)
+RUN chmod +x gradlew
+
+# Copy remaining build files
+COPY checkstyle.xml .
 COPY build.gradle .
+COPY src/ src/
 
-COPY src src
+# Build the application using Gradle with no daemon (CI-friendly)
+RUN ./gradlew build --no-daemon
 
-## Ensure the Gradle Wrapper script is executable
-RUN chmod +x ./gradlew
+# Stage 2: Create the runtime image
+FROM eclipse-temurin:21-jammy
+WORKDIR /app
 
-## Use Gradle to build the application using the RUN stanza
-RUN ./gradlew build
+# Copy the built JAR from the build stage
+COPY --from=build /workspace/app/build/libs/notes-app-1.0.jar .
 
-## need to add a command to run the app here
-CMD ["bash", "-c", "java -jar build/libs/notes-app-1.0.jar & tail -f /dev/null"]
-# this command is useful for debugging because it lets you kill and restart the java process without killing the container
+# Command to run the application.
+# For a production container you typically run the jar directly:
+CMD ["java", "-jar", "notes-app-1.0.jar"]
+
+# If you need to keep the container running for debugging, you could use:
+# CMD ["bash", "-c", "java -jar notes-app-1.0.jar & tail -f /dev/null"]
